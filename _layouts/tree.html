@@ -11,6 +11,11 @@ layout: default
     <span>›</span>
     <a href="/region/{{ page.doShort | uri_escape }}/">{{ page.doShort }}</a>
     <span>›</span>
+    {% assign c_last = page.sigungu | slice: -1 %}<!-- hub-crumb -->
+    {% if page.doShort != "세종" and c_last == "시" or page.doShort != "세종" and c_last == "군" or page.doShort != "세종" and c_last == "구" %}
+    <a href="/region/{{ page.doShort }}/{{ page.sigungu | replace: ' ', '-' }}/">{{ page.sigungu }}</a>
+    <span>›</span>
+    {% endif %}
     <span>{{ page.treeName }}</span>
   </nav>
 
@@ -47,10 +52,10 @@ layout: default
       <tr><td style="padding:8px 0;color:#6B7280;">나무나이</td><td>약 {{ page.age }}년</td></tr>
       {% endif %}
       {% if page.height and page.height != "" %}
-      <tr><td style="padding:8px 0;color:#6B7280;">나무높이</td><td>{{ page.height }}m</td></tr>
+      <tr><td style="padding:8px 0;color:#6B7280;">나무높이</td><td>{% assign h_num = page.height | times: 1.0 %}{{ page.height }}{% if h_num > 100 %}cm{% else %}m{% endif %}</td></tr>
       {% endif %}
       {% if page.girth and page.girth != "" %}
-      <tr><td style="padding:8px 0;color:#6B7280;">가슴높이둘레</td><td>{{ page.girth }}cm</td></tr>
+      <tr><td style="padding:8px 0;color:#6B7280;">가슴높이둘레</td><td>{% assign g_num = page.girth | times: 1.0 %}{{ page.girth }}{% if g_num > 30 %}cm{% else %}m{% endif %}</td></tr>
       {% endif %}
       {% if page.count and page.count != "" %}
       <tr><td style="padding:8px 0;color:#6B7280;">그루수</td><td>{{ page.count }}그루</td></tr>

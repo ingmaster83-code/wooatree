@@ -1,0 +1,8 @@
+{% if page.cities and page.cities.size > 0 %}
+<div class="hub-section">
+  <h2>시군구별로 보기</h2>
+  <div class="hub-chips">
+    {% for c in page.cities %}<a href="{{ c.url }}" class="hub-chip">{{ c.name }} <b>{{ c.count }}</b></a>{% endfor %}
+  </div>
+</div>
+{% endif %}
